@@ -754,10 +754,13 @@
   }
 
   .recipe-pick-list {
-    max-height: 300px;
+    max-height: 55vh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     margin: 8px -4px;
     padding: 0 4px;
+    border: 1px solid var(--tan-light);
+    border-radius: 4px;
   }
   .recipe-pick-item {
     padding: 10px 12px;
@@ -1821,6 +1824,11 @@ function filterCellRecipes() {
     list.innerHTML = '<p style="text-align:center;color:var(--ink-light);font-style:italic;padding:20px;">No recipes match. Add one in the Recipe Box.</p>';
     return;
   }
+  // Count header so you know how many are in the list (they may scroll off-screen)
+  const countEl = document.createElement('div');
+  countEl.style.cssText = 'font-size:0.7rem;color:var(--ink-light);text-align:center;padding:6px;font-style:italic;border-bottom:1px solid var(--tan-light);margin-bottom:4px;';
+  countEl.textContent = `${filtered.length} recipe${filtered.length===1?'':'s'} · scroll to see all`;
+  list.appendChild(countEl);
   filtered.forEach(r => {
     const item = document.createElement('div');
     item.className = 'recipe-pick-item';
